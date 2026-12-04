@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ordinis" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#11131c" />
+    <meta name="description" content="Ordinis — Ordem para a vida." />
+    <title>Ordinis</title>
+    <script>
+      // Evita o "flash" de tema: aplica o último tema conhecido antes do React carregar.
+      // A fonte da verdade continua sendo o perfil no banco de dados.
+      try {
+        var t = localStorage.getItem('ordinis-theme');
+        var dark = t === 'dark' || t === null || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
